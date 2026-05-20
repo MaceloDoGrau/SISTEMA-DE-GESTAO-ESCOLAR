@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="index.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main class="app-shell">
+        <section id="loginScreen" class="card welcome-card">
+            <h1>Gestão Escolar</h1>
+            <p>Faça login como aluno ou professor para continuar.</p>
+            <form id="loginForm" class="form-grid">
+                <label>
+                    Usuário
+                    <input type="text" id="username" autocomplete="username" required>
+                </label>
+                <label>
+                    Senha
+                    <input type="password" id="password" autocomplete="current-password" required>
+                </label>
+                <button type="submit" class="primary-btn">Entrar</button>
+            </form>
+            <div class="tip-box">
+                <p><strong>Usuários de teste</strong></p>
+                <p>Aluno: <code>aluno1</code> / <code>123</code></p>
+                <p>Professor: <code>prof1</code> / <code>123</code></p>
+            </div>
+        </section>
+
+        <section id="studentDashboard" class="card hidden">
+            <div class="dashboard-header">
+                <div>
+                    <h2>Visão do Aluno</h2>
+                    <p id="studentRoleInfo"></p>
+                </div>
+                <button id="logoutButton" class="secondary-btn">Sair</button>
+            </div>
+            <div class="detail-grid">
+                <div class="card mini-card">
+                    <h3>Dados Pessoais</h3>
+                    <ul id="studentInfoList"></ul>
+                </div>
+                <div class="card mini-card">
+                    <h3>Notas Registradas</h3>
+                    <table id="studentGradesTable">
+                        <thead>
+                            <tr><th>Disciplina</th><th>Nota</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="professorDashboard" class="hidden">
+            <div class="dashboard-header">
+                <div>
+                    <h2>Visão do Professor</h2>
+                    <p>Gerencie alunos, turmas e notas.</p>
+                </div>
+                <button id="logoutButtonProfessor" class="secondary-btn">Sair</button>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-target="tabStudents">Cadastrar Aluno</button>
+                <button class="tab-btn" data-target="tabTurmas">Cadastrar Turma</button>
+                <button class="tab-btn" data-target="tabNotas">Manipular Notas</button>
+                <button class="tab-btn" data-target="tabPdf">Gerar PDF</button>
+            </div>
+            <div id="tabStudents" class="tab-panel active">
+                <h3>Cadastrar aluno</h3>
+                <form id="studentForm" class="form-grid">
+                    <label>Nome<input type="text" id="studentName" required></label>
+                    <label>Email<input type="email" id="studentEmail" required></label>
+                    <label>Idade<input type="number" id="studentAge" min="5" required></label>
+                    <label>Turma<select id="studentTurma"></select></label>
+                    <label>Usuário<input type="text" id="studentUsername" required></label>
+                    <label>Senha<input type="password" id="studentPassword" required></label>
+                    <button type="submit" class="primary-btn">Cadastrar</button>
+                </form>
+                <div class="list-card">
+                    <h4>Alunos cadastrados</h4>
+                    <table id="professorStudentTable">
+                        <thead><tr><th>Nome</th><th>Turma</th><th>Email</th><th>Notas</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tabTurmas" class="tab-panel hidden">
+                <h3>Cadastrar turma</h3>
+                <form id="classForm" class="form-grid">
+                    <label>Nome da turma<input type="text" id="className" required></label>
+                    <label>Descrição<input type="text" id="classDescription"></label>
+                    <button type="submit" class="primary-btn">Cadastrar Turma</button>
+                </form>
+                <div class="list-card">
+                    <h4>Turmas criadas</h4>
+                    <ul id="classList"></ul>
+                </div>
+            </div>
+
+            <div id="tabNotas" class="tab-panel hidden">
+                <h3>Manipular notas</h3>
+                <form id="gradeForm" class="form-grid">
+                    <label>Aluno<select id="gradeStudent"></select></label>
+                    <label>Disciplina<input type="text" id="gradeSubject" required></label>
+                    <label>Nota<input type="number" id="gradeValue" step="0.1" min="0" max="10" required></label>
+                    <button type="submit" class="primary-btn">Salvar Nota</button>
+                </form>
+                <div class="list-card">
+                    <h4>Notas por aluno</h4>
+                    <table id="gradeTable">
+                        <thead><tr><th>Aluno</th><th>Disciplina</th><th>Nota</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tabPdf" class="tab-panel hidden">
+                <h3>Gerar PDF de notas</h3>
+                <p>Selecione um aluno e clique em gerar PDF para baixar um relatório completo.</p>
+                <div class="form-grid">
+                    <label>Aluno<select id="pdfStudent"></select></label>
+                    <button id="generatePdfButton" class="primary-btn">Gerar PDF</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
