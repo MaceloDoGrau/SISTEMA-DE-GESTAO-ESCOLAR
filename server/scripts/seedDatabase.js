@@ -34,6 +34,18 @@ async function run() {
   const turmaId = turmaRows[0]?.id;
 
   await connection.query(
+    `INSERT INTO disciplinas (nome) VALUES
+      ('Matemática'),
+      ('História')
+     ON DUPLICATE KEY UPDATE nome = VALUES(nome)`
+  );
+
+  await connection.query(
+    `INSERT IGNORE INTO disciplinas (nome)
+     SELECT DISTINCT disciplina FROM notas`
+  );
+
+  await connection.query(
     `INSERT INTO usuarios (username, senha, role, nome, email, idade, turma_id) VALUES
       ('aluno1', ?, 'aluno', 'João Silva', 'joao.silva@escola.com', 16, ?),
       ('prof1', ?, 'professor', 'Profª Ana Costa', 'ana.costa@escola.com', NULL, NULL)

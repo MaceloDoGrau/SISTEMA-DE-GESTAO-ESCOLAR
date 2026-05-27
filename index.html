@@ -272,6 +272,7 @@
             <div class="tabs">
                 <button class="tab-btn active" data-target="tabStudents">Cadastrar Aluno</button>
                 <button class="tab-btn" data-target="tabTurmas">Cadastrar Turma</button>
+                <button class="tab-btn" data-target="tabDisciplinas">Disciplinas</button>
                 <button class="tab-btn" data-target="tabNotas">Manipular Notas</button>
                 <button class="tab-btn" data-target="tabPdf">Gerar PDF</button>
             </div>
@@ -308,29 +309,59 @@
                 </div>
             </div>
 
+            <div id="tabDisciplinas" class="tab-panel hidden">
+                <h3>Cadastrar disciplina</h3>
+                <form id="disciplineForm" class="form-grid">
+                    <label>Nome da disciplina<input type="text" id="disciplineName" required></label>
+                    <button type="submit" class="primary-btn">Cadastrar Disciplina</button>
+                </form>
+                <div class="list-card">
+                    <h4>Disciplinas cadastradas</h4>
+                    <ul id="disciplineList"></ul>
+                </div>
+            </div>
+
             <div id="tabNotas" class="tab-panel hidden">
                 <h3>Manipular notas</h3>
+                <label class="grade-filter-label">
+                    Turma
+                    <select id="gradeTurmaFilter" required></select>
+                </label>
+                <p class="grade-hint">Selecione a turma para lançar notas e ver somente os alunos dela.</p>
                 <form id="gradeForm" class="form-grid">
-                    <label>Aluno<select id="gradeStudent"></select></label>
-                    <label>Disciplina<input type="text" id="gradeSubject" required></label>
+                    <label>Aluno<select id="gradeStudent" disabled></select></label>
+                    <label>Disciplina<select id="gradeDisciplina"></select></label>
                     <label>Nota<input type="number" id="gradeValue" step="0.1" min="0" max="10" required></label>
                     <button type="submit" class="primary-btn">Salvar Nota</button>
                 </form>
                 <div class="list-card">
-                    <h4>Notas por aluno</h4>
-                    <table id="gradeTable">
-                        <thead><tr><th>Aluno</th><th>Disciplina</th><th>Nota</th></tr></thead>
-                        <tbody></tbody>
-                    </table>
+                    <h4>Grade de notas por período</h4>
+                    <div class="grade-table-wrap">
+                        <table id="gradeTable" class="grade-matrix-table">
+                            <thead id="gradeTableHead"></thead>
+                            <tbody id="gradeTableBody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
             <div id="tabPdf" class="tab-panel hidden">
                 <h3>Gerar PDF de notas</h3>
-                <p>Selecione um aluno e clique em gerar PDF para baixar um relatório completo.</p>
-                <div class="form-grid">
-                    <label>Aluno<select id="pdfStudent"></select></label>
-                    <button id="generatePdfButton" class="primary-btn">Gerar PDF</button>
+                <div class="list-card">
+                    <h4>PDF por aluno</h4>
+                    <p>Selecione um aluno e gere um relatório individual.</p>
+                    <div class="form-grid">
+                        <label>Aluno<select id="pdfStudent"></select></label>
+                        <button id="generatePdfButton" class="primary-btn">Gerar PDF do Aluno</button>
+                    </div>
+                </div>
+                <div class="list-card">
+                    <h4>PDF da turma</h4>
+                    <p>Gera uma tabela com todos os alunos da turma e as notas por disciplina/período.</p>
+                    <div class="form-grid">
+                        <label>Turma<select id="pdfTurma"></select></label>
+                        <button id="generateTurmaPdfButton" class="primary-btn">Gerar PDF da Turma</button>
+                    </div>
                 </div>
             </div>
         </section>

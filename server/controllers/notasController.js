@@ -53,6 +53,15 @@ async function upsertNota(req, res) {
     return res.status(404).json({ message: 'Aluno não encontrado.' });
   }
 
+  const [disciplinaRows] = await pool.query(
+    'SELECT id FROM disciplinas WHERE nome = :nome',
+    { nome: disciplina.trim() }
+  );
+
+  if (disciplinaRows.length === 0) {
+    return res.status(400).json({ message: 'Disciplina não encontrada. Cadastre-a antes de lançar notas.' });
+  }
+
   await pool.query(
     `INSERT INTO notas (aluno_id, disciplina, nota)
      VALUES (:alunoId, :disciplina, :nota)
