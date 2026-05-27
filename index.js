@@ -9,6 +9,8 @@ const state = {
 };
 
 const elements = {
+  landingScreen: document.getElementById('landingScreen'),
+  goToLoginButton: document.getElementById('goToLoginButton'),
   loginScreen: document.getElementById('loginScreen'),
   studentDashboard: document.getElementById('studentDashboard'),
   professorDashboard: document.getElementById('professorDashboard'),
@@ -59,6 +61,7 @@ async function apiRequest(path, options = {}) {
 }
 
 function showSection(section) {
+  elements.landingScreen.classList.add('hidden');
   elements.loginScreen.classList.add('hidden');
   elements.studentDashboard.classList.add('hidden');
   elements.professorDashboard.classList.add('hidden');
@@ -123,7 +126,7 @@ function renderProfessorStudents() {
 
   if (state.alunos.length === 0) {
     const row = document.createElement('tr');
-    row.innerHTML = '<td colspan="4">Nenhum aluno cadastrado</td>';
+    row.innerHTML = '<td colspan="5">Nenhum aluno cadastrado</td>';
     elements.professorStudentTable.appendChild(row);
     return;
   }
@@ -135,6 +138,7 @@ function renderProfessorStudents() {
       <td>${aluno.turma || '-'}</td>
       <td>${aluno.email}</td>
       <td>${aluno.totalNotas || 0}</td>
+      <td><button class="action-btn" data-delete-aluno-id="${aluno.id}">Excluir</button></td>
     `;
     elements.professorStudentTable.appendChild(row);
   });
@@ -152,7 +156,11 @@ function renderTurmas() {
 
   state.turmas.forEach((turma) => {
     const li = document.createElement('li');
-    li.textContent = `${turma.nome}${turma.descricao ? ` — ${turma.descricao}` : ''}`;
+    li.className = 'class-list-item';
+    li.innerHTML = `
+      <span>${turma.nome}${turma.descricao ? ` — ${turma.descricao}` : ''}</span>
+      <button class="action-btn" data-delete-turma-id="${turma.id}">Excluir</button>
+    `;
     elements.classList.appendChild(li);
   });
 }
@@ -240,7 +248,7 @@ function logout() {
   localStorage.removeItem('token');
   elements.username.value = '';
   elements.password.value = '';
-  showSection(elements.loginScreen);
+  showSection(elements.landingScreen);
 }
 
 function switchTab(event) {
@@ -361,6 +369,36 @@ async function handleGeneratePdf() {
   }
 }
 
+async function handleDeleteAluno(event) {
+  const alunoId = Number(event.target.dataset.deleteAlunoId);
+  if (!alunoId) return;
+
+  if (!confirm('Deseja realmente excluir este aluno?')) return;
+
+  try {
+    await apiRequest(`/alunos/${alunoId}`, { method: 'DELETE' });
+    await loadProfessorData();
+    alert('Aluno excluído com sucesso.');
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function handleDeleteTurma(event) {
+  const turmaId = Number(event.target.dataset.deleteTurmaId);
+  if (!turmaId) return;
+
+  if (!confirm('Deseja realmente excluir esta turma?')) return;
+
+  try {
+    await apiRequest(`/turmas/${turmaId}`, { method: 'DELETE' });
+    await loadProfessorData();
+    alert('Turma excluída com sucesso.');
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
 async function restoreSession() {
   if (!state.token) return;
 
@@ -379,6 +417,7 @@ async function restoreSession() {
 }
 
 function init() {
+  elements.goToLoginButton.addEventListener('click', () => showSection(elements.loginScreen));
   elements.loginForm.addEventListener('submit', login);
   elements.logoutButton.addEventListener('click', logout);
   elements.logoutButtonProfessor.addEventListener('click', logout);
@@ -387,8 +426,10 @@ function init() {
   elements.classForm.addEventListener('submit', handleCreateClass);
   elements.gradeForm.addEventListener('submit', handleSaveGrade);
   elements.generatePdfButton.addEventListener('click', handleGeneratePdf);
+  elements.professorStudentTable.addEventListener('click', handleDeleteAluno);
+  elements.classList.addEventListener('click', handleDeleteTurma);
 
-  showSection(elements.loginScreen);
+  showSection(elements.landingScreen);
   restoreSession();
 }
 

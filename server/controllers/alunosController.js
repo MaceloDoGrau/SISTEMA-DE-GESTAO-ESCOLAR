@@ -140,4 +140,23 @@ async function getAlunoNotas(req, res) {
   });
 }
 
-module.exports = { listAlunos, createAluno, getMe, getAlunoNotas };
+async function deleteAluno(req, res) {
+  const alunoId = Number(req.params.id);
+
+  const [existing] = await pool.query(
+    'SELECT id FROM usuarios WHERE id = :id AND role = \'aluno\'',
+    { id: alunoId }
+  );
+
+  if (existing.length === 0) {
+    return res.status(404).json({ message: 'Aluno não encontrado.' });
+  }
+
+  await pool.query('DELETE FROM usuarios WHERE id = :id AND role = \'aluno\'', {
+    id: alunoId
+  });
+
+  return res.status(204).send();
+}
+
+module.exports = { listAlunos, createAluno, getMe, getAlunoNotas, deleteAluno };

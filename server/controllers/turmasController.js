@@ -27,4 +27,19 @@ async function createTurma(req, res) {
   return res.status(201).json(rows[0]);
 }
 
-module.exports = { listTurmas, createTurma };
+async function deleteTurma(req, res) {
+  const turmaId = Number(req.params.id);
+
+  const [existing] = await pool.query('SELECT id FROM turmas WHERE id = :id', {
+    id: turmaId
+  });
+
+  if (existing.length === 0) {
+    return res.status(404).json({ message: 'Turma não encontrada.' });
+  }
+
+  await pool.query('DELETE FROM turmas WHERE id = :id', { id: turmaId });
+  return res.status(204).send();
+}
+
+module.exports = { listTurmas, createTurma, deleteTurma };

@@ -8,7 +8,27 @@
 </head>
 <body>
     <main class="app-shell">
-        <section id="loginScreen" class="card welcome-card">
+        <section id="landingScreen" class="card">
+            <h1>Gestão Escolar Inteligente</h1>
+            <p>Uma plataforma completa para organizar alunos, turmas e notas em um só lugar.</p>
+            <div class="landing-grid">
+                <article class="landing-item">
+                    <h3>Controle Total</h3>
+                    <p>Cadastre turmas e alunos com praticidade e mantenha tudo centralizado.</p>
+                </article>
+                <article class="landing-item">
+                    <h3>Notas Organizadas</h3>
+                    <p>Acompanhe desempenho por disciplina e gere relatórios rapidamente.</p>
+                </article>
+                <article class="landing-item">
+                    <h3>Experiência Simples</h3>
+                    <p>Interface direta para professores e alunos acessarem o que precisam.</p>
+                </article>
+            </div>
+            <button id="goToLoginButton" class="primary-btn">Entrar no Sistema</button>
+        </section>
+
+        <section id="loginScreen" class="card welcome-card hidden">
             <h1>Gestão Escolar</h1>
             <p>Faça login como aluno ou professor para continuar.</p>
             <form id="loginForm" class="form-grid">
@@ -82,7 +102,7 @@
                 <div class="list-card">
                     <h4>Alunos cadastrados</h4>
                     <table id="professorStudentTable">
-                        <thead><tr><th>Nome</th><th>Turma</th><th>Email</th><th>Notas</th></tr></thead>
+                        <thead><tr><th>Nome</th><th>Turma</th><th>Email</th><th>Notas</th><th>Ações</th></tr></thead>
                         <tbody></tbody>
                     </table>
                 </div>
