@@ -4,28 +4,215 @@
     <link rel="stylesheet" href="index.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Gestão Escolar — Sistema completo para sua escola</title>
 </head>
 <body>
     <main class="app-shell">
-        <section id="landingScreen" class="card">
-            <h1>Gestão Escolar Inteligente</h1>
-            <p>Uma plataforma completa para organizar alunos, turmas e notas em um só lugar.</p>
-            <div class="landing-grid">
-                <article class="landing-item">
-                    <h3>Controle Total</h3>
-                    <p>Cadastre turmas e alunos com praticidade e mantenha tudo centralizado.</p>
-                </article>
-                <article class="landing-item">
-                    <h3>Notas Organizadas</h3>
-                    <p>Acompanhe desempenho por disciplina e gere relatórios rapidamente.</p>
-                </article>
-                <article class="landing-item">
-                    <h3>Experiência Simples</h3>
-                    <p>Interface direta para professores e alunos acessarem o que precisam.</p>
-                </article>
-            </div>
-            <button id="goToLoginButton" class="primary-btn">Entrar no Sistema</button>
+        <section id="landingScreen" class="landing-page">
+            <header class="landing-navbar">
+                <div class="landing-brand" aria-label="Gestão Escolar">
+                    <span class="landing-logo-icon" aria-hidden="true"></span>
+                    <span class="landing-logo-text">Gestão Escolar</span>
+                </div>
+                <nav class="landing-nav" aria-label="Navegação principal">
+                    <a href="#landingRecursos">Recursos</a>
+                    <a href="#landingBeneficios">Benefícios</a>
+                    <a href="#landingSobre">Dúvidas</a>
+                </nav>
+                <div class="landing-nav-actions">
+                    <button type="button" id="goToLoginButton" class="nav-btn-primary">Acessar sistema</button>
+                </div>
+            </header>
+
+            <section class="landing-hero-block">
+                <div class="landing-container landing-hero-inner">
+                    <h1>Escolha um sistema completo para gestão escolar</h1>
+                    <p class="landing-hero-lead">
+                        Controle de turmas, cadastro de alunos, notas e relatórios em um só lugar.
+                        Mais organização para professores, mais clareza para alunos e menos trabalho manual no dia a dia.
+                    </p>
+                    <button type="button" class="landing-cta-btn js-go-login">Acessar o sistema</button>
+                </div>
+            </section>
+
+            <section class="landing-intro-block">
+                <div class="landing-container">
+                    <h2>Dê adeus às planilhas e papéis na sua escola</h2>
+                    <p class="landing-intro-text">
+                        Dividir o foco entre cadastrar alunos, organizar turmas, lançar notas e acompanhar o desempenho
+                        não é fácil. Com a Gestão Escolar, você centraliza tudo em uma plataforma prática: do cadastro
+                        à geração de relatórios em PDF, deixando a equipe livre para focar no que importa — ensinar e acompanhar cada aluno.
+                    </p>
+                    <div class="landing-tags" aria-label="Principais recursos">
+                        <span>Cadastro de alunos</span>
+                        <span>Gestão de turmas</span>
+                        <span>Notas por disciplina</span>
+                        <span>Painel do professor</span>
+                        <span>Área do aluno</span>
+                        <span>Relatórios em PDF</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="landingRecursos" class="landing-features-block">
+                <div class="landing-container">
+                    <article class="landing-feature">
+                        <div class="landing-feature-icon" aria-hidden="true">👥</div>
+                        <h3>Cadastro de alunos</h3>
+                        <h4>Mantenha a base da escola sempre organizada.</h4>
+                        <p>Cadastre alunos com turma, e-mail e dados pessoais em poucos cliques. Visualize a lista completa e exclua registros quando necessário, com tudo centralizado para o professor.</p>
+                    </article>
+                    <article class="landing-feature landing-feature-alt">
+                        <div class="landing-feature-icon" aria-hidden="true">🏫</div>
+                        <h3>Gestão de turmas</h3>
+                        <h4>Estruture sua escola por turmas de forma simples.</h4>
+                        <p>Crie turmas com nome e descrição, vincule alunos e acompanhe quem pertence a cada grupo. Ideal para escolas que precisam de controle claro e rápido.</p>
+                    </article>
+                    <article class="landing-feature">
+                        <div class="landing-feature-icon" aria-hidden="true">📊</div>
+                        <h3>Notas e desempenho</h3>
+                        <h4>Lance e atualize notas por disciplina sem complicação.</h4>
+                        <p>Registre notas de 0 a 10, consulte o histórico por aluno e mantenha o acompanhamento acadêmico sempre atualizado para reuniões e feedback aos responsáveis.</p>
+                    </article>
+                    <article class="landing-feature landing-feature-alt">
+                        <div class="landing-feature-icon" aria-hidden="true">🎓</div>
+                        <h3>Painel do professor</h3>
+                        <h4>Tudo que o docente precisa em uma única tela.</h4>
+                        <p>Acesse abas para cadastrar alunos, turmas e notas, além de gerar PDF com o relatório completo de qualquer estudante — com autonomia e agilidade no fluxo diário.</p>
+                    </article>
+                    <article class="landing-feature">
+                        <div class="landing-feature-icon" aria-hidden="true">📱</div>
+                        <h3>Área do aluno</h3>
+                        <h4>Transparência para o estudante acompanhar seus dados.</h4>
+                        <p>Após o login, o aluno vê informações pessoais, turma e todas as notas registradas em uma interface clara, sem depender de papel ou mensagens avulsas.</p>
+                    </article>
+                    <article class="landing-feature landing-feature-alt">
+                        <div class="landing-feature-icon" aria-hidden="true">📄</div>
+                        <h3>Relatórios em PDF</h3>
+                        <h4>Exporte notas com rapidez e praticidade.</h4>
+                        <p>Selecione um aluno e gere um PDF com disciplinas e notas para arquivar, imprimir ou compartilhar com responsáveis — tudo direto pelo sistema.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="landing-story-block">
+                <div class="landing-container landing-story-inner">
+                    <h2>Quem busca organização acadêmica confia na Gestão Escolar</h2>
+                    <p>Uma plataforma pensada para escolas, cursos e projetos educacionais que querem sair do controle manual e ganhar visão clara sobre alunos, turmas e resultados.</p>
+                </div>
+            </section>
+
+            <section class="landing-cta-banner">
+                <div class="landing-container landing-cta-inner">
+                    <h2>Você foca no ensino e a gestão não para</h2>
+                    <p>Centralize cadastros, turmas e notas com segurança e uma experiência simples para toda a equipe.</p>
+                    <button type="button" class="landing-cta-btn js-go-login">Acessar o sistema</button>
+                </div>
+            </section>
+
+            <section id="landingBeneficios" class="landing-benefits-block">
+                <div class="landing-container">
+                    <h2>Mais benefícios para sua instituição</h2>
+                    <div class="landing-benefits-grid">
+                        <article class="landing-benefit-card">
+                            <span class="landing-benefit-label">Interface intuitiva</span>
+                            <h3>Fácil de usar</h3>
+                            <p>Layout direto para professores e alunos, sem curva de aprendizado longa.</p>
+                        </article>
+                        <article class="landing-benefit-card">
+                            <span class="landing-benefit-label">Sem instalação complexa</span>
+                            <h3>Acesso pelo navegador</h3>
+                            <p>Use no computador da escola ou em casa, desde que tenha conexão com o servidor.</p>
+                        </article>
+                        <article class="landing-benefit-card">
+                            <span class="landing-benefit-label">Perfis separados</span>
+                            <h3>Professor e aluno</h3>
+                            <p>Cada perfil vê apenas o que precisa, com login seguro e permissões definidas.</p>
+                        </article>
+                        <article class="landing-benefit-card">
+                            <span class="landing-benefit-label">Dados centralizados</span>
+                            <h3>Tudo em um só lugar</h3>
+                            <p>Evite planilhas espalhadas e mantenha a informação acadêmica unificada.</p>
+                        </article>
+                        <article class="landing-benefit-card">
+                            <span class="landing-benefit-label">Relatórios rápidos</span>
+                            <h3>PDF sob demanda</h3>
+                            <p>Gere documentos de notas para reuniões e entregas formais em segundos.</p>
+                        </article>
+                        <article class="landing-benefit-card">
+                            <span class="landing-benefit-label">Gestão completa</span>
+                            <h3>Cadastro e exclusão</h3>
+                            <p>Inclua ou remova alunos e turmas conforme a realidade da sua escola evolui.</p>
+                        </article>
+                    </div>
+                    <div class="landing-benefits-cta">
+                        <button type="button" class="landing-cta-btn js-go-login">Acessar o sistema</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="landingSobre" class="landing-faq-block">
+                <div class="landing-container">
+                    <h2>Tire todas as suas dúvidas</h2>
+                    <div class="landing-faq-list">
+                        <details class="landing-faq-item" open>
+                            <summary>Para quem é a Gestão Escolar?</summary>
+                            <p>Para escolas, cursos e projetos educacionais que precisam cadastrar alunos, organizar turmas, lançar notas e oferecer acesso aos estudantes de forma simples.</p>
+                        </details>
+                        <details class="landing-faq-item">
+                            <summary>Como funciona o login?</summary>
+                            <p>Professores e alunos acessam com usuário e senha. Cada perfil é direcionado automaticamente para o painel correspondente após a autenticação.</p>
+                        </details>
+                        <details class="landing-faq-item">
+                            <summary>O professor pode cadastrar alunos e turmas?</summary>
+                            <p>Sim. No painel do professor há abas dedicadas para cadastro de alunos, criação de turmas, manipulação de notas e geração de PDF.</p>
+                        </details>
+                        <details class="landing-faq-item">
+                            <summary>O aluno consegue ver suas notas?</summary>
+                            <p>Sim. Na área do aluno são exibidos dados pessoais, turma e a lista de notas por disciplina registradas no sistema.</p>
+                        </details>
+                        <details class="landing-faq-item">
+                            <summary>É possível excluir alunos ou turmas?</summary>
+                            <p>Sim. O professor pode excluir registros diretamente nas listas de alunos e turmas, com confirmação antes da remoção.</p>
+                        </details>
+                        <details class="landing-faq-item">
+                            <summary>Como gerar o relatório em PDF?</summary>
+                            <p>No painel do professor, acesse a aba de PDF, selecione o aluno e clique em gerar. O arquivo será baixado com as notas e informações do estudante.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="landing-testimonials-block">
+                <div class="landing-container">
+                    <h2>Depoimentos</h2>
+                    <div class="landing-testimonials-grid">
+                        <blockquote class="landing-testimonial">
+                            <p>“Com a Gestão Escolar, conseguimos organizar turmas e notas sem depender de planilhas. A equipe ganhou tempo e os alunos passaram a consultar as notas com muito mais facilidade.”</p>
+                            <footer><strong>Profª Ana Costa</strong><span>Coordenação pedagógica</span></footer>
+                        </blockquote>
+                        <blockquote class="landing-testimonial">
+                            <p>“O painel do professor é prático: cadastro, notas e PDF no mesmo lugar. Isso mudou nossa rotina e deixou as reuniões com responsáveis mais objetivas.”</p>
+                            <footer><strong>João Silva</strong><span>Aluno — Turma A</span></footer>
+                        </blockquote>
+                        <blockquote class="landing-testimonial">
+                            <p>“Ter tudo centralizado faz diferença. Hoje visualizamos alunos por turma, acompanhamos desempenho e geramos relatórios sem retrabalho.”</p>
+                            <footer><strong>Equipe Gestão Escolar</strong><span>Projeto acadêmico AV2</span></footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="landing-footer">
+                <div class="landing-container landing-footer-inner">
+                    <div class="landing-brand">
+                        <span class="landing-logo-icon" aria-hidden="true"></span>
+                        <span class="landing-logo-text">Gestão Escolar</span>
+                    </div>
+                    <p>Sistema de gestão acadêmica — alunos, turmas e notas em um só lugar.</p>
+                    <button type="button" class="nav-btn-primary js-go-login">Acessar o sistema</button>
+                </div>
+            </footer>
         </section>
 
         <section id="loginScreen" class="card welcome-card hidden">

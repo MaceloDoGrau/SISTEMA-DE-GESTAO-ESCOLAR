@@ -417,7 +417,12 @@ async function restoreSession() {
 }
 
 function init() {
-  elements.goToLoginButton.addEventListener('click', () => showSection(elements.loginScreen));
+  const goToLogin = () => showSection(elements.loginScreen);
+
+  elements.goToLoginButton.addEventListener('click', goToLogin);
+  document.querySelectorAll('.js-go-login').forEach((btn) => {
+    btn.addEventListener('click', goToLogin);
+  });
   elements.loginForm.addEventListener('submit', login);
   elements.logoutButton.addEventListener('click', logout);
   elements.logoutButtonProfessor.addEventListener('click', logout);
